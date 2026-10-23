@@ -1,0 +1,7 @@
+===== Part 3: send and receive =====
+
+> mpiexec -n 2 send_receive.exe
+Process 0 sent value 100 to process 1
+Process 1 received value 100 from process 0
+Result = 200
+

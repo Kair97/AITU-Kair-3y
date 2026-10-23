@@ -1,0 +1,34 @@
+===== Part 8: execution time, N = 2000000000 =====
+Logical processors on this laptop: 16
+
+> mpiexec -n 1 parallel_sum.exe 2000000000
+Process 0: start = 1, end = 2000000000, local sum = 2000000001000000000
+
+N = 2000000000, processes = 1
+Total sum (MPI_Reduce): 2000000001000000000
+Formula N(N+1)/2:       2000000001000000000
+Result is correct
+Time = 0.50163 seconds
+
+> mpiexec -n 2 parallel_sum.exe 2000000000
+Process 0: start = 1, end = 1000000000, local sum = 500000000500000000
+
+N = 2000000000, processes = 2
+Total sum (MPI_Reduce): 2000000001000000000
+Formula N(N+1)/2:       2000000001000000000
+Result is correct
+Time = 0.236371 seconds
+Process 1: start = 1000000001, end = 2000000000, local sum = 1500000000500000000
+
+> mpiexec -n 4 parallel_sum.exe 2000000000
+Process 0: start = 1, end = 500000000, local sum = 125000000250000000
+
+N = 2000000000, processes = 4
+Total sum (MPI_Reduce): 2000000001000000000
+Formula N(N+1)/2:       2000000001000000000
+Result is correct
+Time = 0.125217 seconds
+Process 3: start = 1500000001, end = 2000000000, local sum = 875000000250000000
+Process 2: start = 1000000001, end = 1500000000, local sum = 625000000250000000
+Process 1: start = 500000001, end = 1000000000, local sum = 375000000250000000
+

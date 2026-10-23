@@ -1,0 +1,238 @@
+===== HPC Week 6 MapReduce - run log =====
+Python: Python 3.14.7
+
+===== Part 2: Word Count =====
+
+$ python mapper.py < input.txt
+parallel	1
+computing	1
+can	1
+process	1
+large	1
+datasets	1
+mapreduce	1
+processes	1
+data	1
+using	1
+map	1
+and	1
+reduce	1
+parallel	1
+systems	1
+can	1
+process	1
+data	1
+faster	1
+data	1
+can	1
+be	1
+distributed	1
+across	1
+many	1
+machines	1
+mapreduce	1
+is	1
+designed	1
+for	1
+distributed	1
+processing	1
+
+$ python mapper.py < input.txt > outputs/map_output.txt
+
+$ cat outputs/map_output.txt | wc -l
+32
+
+$ python mapper.py < input.txt | sort
+across	1
+and	1
+be	1
+can	1
+can	1
+can	1
+computing	1
+data	1
+data	1
+data	1
+datasets	1
+designed	1
+distributed	1
+distributed	1
+faster	1
+for	1
+is	1
+large	1
+machines	1
+many	1
+map	1
+mapreduce	1
+mapreduce	1
+parallel	1
+parallel	1
+process	1
+process	1
+processes	1
+processing	1
+reduce	1
+systems	1
+using	1
+
+$ python mapper.py < input.txt | sort > outputs/sorted_output.txt
+
+$ python mapper.py < input.txt | sort | python reducer.py
+across	1
+and	1
+be	1
+can	3
+computing	1
+data	3
+datasets	1
+designed	1
+distributed	2
+faster	1
+for	1
+is	1
+large	1
+machines	1
+many	1
+map	1
+mapreduce	2
+parallel	2
+process	2
+processes	1
+processing	1
+reduce	1
+systems	1
+using	1
+
+$ python mapper.py < input.txt | sort | python reducer.py > outputs/output.txt
+
+===== Part 3: Follow the data flow (colors.txt) =====
+
+$ python mapper.py < colors.txt | tee outputs/colors_map_output.txt
+red	1
+blue	1
+red	1
+blue	1
+green	1
+red	1
+green	1
+blue	1
+
+$ python mapper.py < colors.txt | sort | tee outputs/colors_sorted.txt
+blue	1
+blue	1
+blue	1
+green	1
+green	1
+red	1
+red	1
+red	1
+
+$ python mapper.py < colors.txt | sort | python reducer.py | tee outputs/colors_output.txt
+blue	3
+green	2
+red	3
+
+===== Part 4: Combiner =====
+
+$ python mapper.py < part1.txt | sort | python combiner.py > outputs/combined1.txt
+
+$ python mapper.py < part2.txt | sort | python combiner.py > outputs/combined2.txt
+
+$ cat outputs/combined1.txt
+data	3
+science	1
+
+$ cat outputs/combined2.txt
+data	1
+science	2
+
+$ cat outputs/combined1.txt outputs/combined2.txt | sort | python reducer.py | tee outputs/combiner_final_output.txt
+data	4
+science	3
+
+# Check: same result WITHOUT the combiner
+
+$ cat part1.txt part2.txt | python mapper.py | sort | python reducer.py
+data	4
+science	3
+
+# Record counts
+
+$ python mapper.py < part1.txt > outputs/map1_output.txt
+
+$ python mapper.py < part2.txt > outputs/map2_output.txt
+
+$ wc -l outputs/map_output.txt
+32 outputs/map_output.txt
+
+$ wc -l outputs/map1_output.txt outputs/map2_output.txt
+ 4 outputs/map1_output.txt
+ 3 outputs/map2_output.txt
+ 7 total
+
+$ wc -l outputs/combined1.txt outputs/combined2.txt
+ 2 outputs/combined1.txt
+ 2 outputs/combined2.txt
+ 4 total
+
+===== Part 5: Partitioning (2 reducers) =====
+
+$ python partitioner.py data science parallel computer hadoop reduce | tee outputs/partition_table.txt
+Key        ASCII sum  sum mod 2  Reducer
+data             410          0  R0
+science          730          0  R0
+parallel         845          1  R1
+computer         879          1  R1
+hadoop           635          1  R1
+reduce           632          0  R0
+
+$ python mapper.py < input.txt | sort | python partitioner.py --stream > outputs/partitioned_pairs.txt
+
+$ grep -c '^R0' outputs/partitioned_pairs.txt
+15
+
+$ grep -c '^R1' outputs/partitioned_pairs.txt
+17
+
+===== Part 6: Inverted Index =====
+
+$ python index_mapper.py < documents.txt | tee outputs/index_map_output.txt
+parallel	doc1
+computing	doc1
+uses	doc1
+many	doc1
+processors	doc1
+mapreduce	doc2
+processes	doc2
+large	doc2
+data	doc2
+parallel	doc3
+data	doc3
+processing	doc3
+is	doc3
+useful	doc3
+computing	doc4
+systems	doc4
+process	doc4
+data	doc4
+
+$ python index_mapper.py < documents.txt | sort | python index_reducer.py
+computing	doc1,doc4
+data	doc2,doc3,doc4
+is	doc3
+large	doc2
+many	doc1
+mapreduce	doc2
+parallel	doc1,doc3
+process	doc4
+processes	doc2
+processing	doc3
+processors	doc1
+systems	doc4
+useful	doc3
+uses	doc1
+
+$ python index_mapper.py < documents.txt | sort | python index_reducer.py > outputs/inverted_index_output.txt
+
+===== DONE - all outputs are in the outputs/ folder =====

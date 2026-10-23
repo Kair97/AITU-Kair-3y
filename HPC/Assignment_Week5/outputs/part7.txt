@@ -1,0 +1,10 @@
+===== Part 7: scatter and gather =====
+
+> mpiexec -n 4 scatter_gather.exe
+Process 0: received 10, 10 x 1 = 10
+
+Final array on process 0: {10, 40, 90, 160}
+Process 3: received 40, 40 x 4 = 160
+Process 2: received 30, 30 x 3 = 90
+Process 1: received 20, 20 x 2 = 40
+

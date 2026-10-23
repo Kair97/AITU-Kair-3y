@@ -1,0 +1,15 @@
+===== Part 1: processes and ranks =====
+
+> mpiexec -n 1 hello_mpi.exe
+Hello from process 0 of 1
+
+> mpiexec -n 2 hello_mpi.exe
+Hello from process 0 of 2
+Hello from process 1 of 2
+
+> mpiexec -n 4 hello_mpi.exe
+Hello from process 3 of 4
+Hello from process 0 of 4
+Hello from process 2 of 4
+Hello from process 1 of 4
+

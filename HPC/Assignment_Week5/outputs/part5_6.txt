@@ -1,0 +1,14 @@
+===== Parts 5 and 6: parallel sum and reduction =====
+
+> mpiexec -n 4 parallel_sum.exe
+Process 0: start = 1, end = 2500000, local sum = 3125001250000
+
+N = 10000000, processes = 4
+Total sum (MPI_Reduce): 50000005000000
+Formula N(N+1)/2:       50000005000000
+Result is correct
+Time = 0.0010692 seconds
+Process 3: start = 7500001, end = 10000000, local sum = 21875001250000
+Process 1: start = 2500001, end = 5000000, local sum = 9375001250000
+Process 2: start = 5000001, end = 7500000, local sum = 15625001250000
+

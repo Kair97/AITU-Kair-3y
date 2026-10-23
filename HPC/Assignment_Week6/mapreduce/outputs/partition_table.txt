@@ -1,0 +1,7 @@
+Key        ASCII sum  sum mod 2  Reducer
+data             410          0  R0
+science          730          0  R0
+parallel         845          1  R1
+computer         879          1  R1
+hadoop           635          1  R1
+reduce           632          0  R0

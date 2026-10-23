@@ -1,0 +1,12 @@
+===== Part 4: broadcast =====
+
+> mpiexec -n 4 broadcast.exe
+Before broadcast, process 3: N = 0
+Process 3: N = 10000000
+Before broadcast, process 2: N = 0
+Process 2: N = 10000000
+Before broadcast, process 0: N = 10000000
+Process 0: N = 10000000
+Before broadcast, process 1: N = 0
+Process 1: N = 10000000
+
