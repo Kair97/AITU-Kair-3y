@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Lab 1: RPC Implementation · Orynbek</title>
+<style>
+  @page { size: A4; margin: 16mm 15mm 16mm 15mm; }
+  body { font-family: "Segoe UI", Calibri, Arial, sans-serif; font-size: 10.3pt; line-height: 1.42; color: #1b1f24; }
+  h1 { font-size: 19pt; margin: 0 0 2px; }
+  h2 { font-size: 13pt; margin: 18px 0 6px; padding-bottom: 3px; border-bottom: 2px solid #1b2a4a; color: #1b2a4a; }
+  h3 { font-size: 10.8pt; margin: 12px 0 4px; }
+  .meta { color: #555; margin-bottom: 10px; }
+  table { border-collapse: collapse; width: 100%; margin: 6px 0 10px; font-size: 9.6pt; }
+  th, td { border: 1px solid #c8ccd2; padding: 4px 7px; text-align: left; vertical-align: top; }
+  th { background: #eef1f6; }
+  td.n, th.n { text-align: right; }
+  code, pre { font-family: Consolas, "Courier New", monospace; font-size: 9.2pt; }
+  code { background: #f2f4f7; padding: 0 3px; border-radius: 3px; }
+  pre { background: #f6f7f9; border: 1px solid #dde1e6; padding: 6px 9px; white-space: pre-wrap; margin: 6px 0; }
+  .q { background: #fff8e6; border-left: 4px solid #e0a800; padding: 6px 10px; margin: 8px 0; }
+  .q b:first-child { color: #8a6100; }
+  figure { margin: 8px 0 12px; page-break-inside: avoid; }
+  figure img { width: 100%; border: 1px solid #333; }
+  figcaption { font-size: 9pt; color: #555; margin-top: 3px; }
+  .avoid { page-break-inside: avoid; }
+</style>
+</head>
+<body>
+
+<h1>Lab 1: RPC Implementation</h1>
+<div class="meta">Concurrent and Distributed Computing · Kairzhan Orynbek, IT-2404 · solo (Task 7 done as bonus) · image <code>ghcr.io/bakha611/cdc-lab1:v2</code>, Python 3.12.16, Docker Desktop on Windows 11</div>
+
+<p>I implemented the client stub, the server skeleton, retries with exponential back-off and full jitter, request-id deduplication and the persistence extension in <code>rpc_lib.py</code>. All runs below were made on the two containers <code>node-a</code> (client) and <code>node-b</code> (server). Numbers come from my own runs; random experiments were run once unless stated otherwise.</p>
+
+<h2>Task 0: Environment</h2>
+<p>Pulled the image, ran <code>init</code>, started the nodes with <code>docker compose up -d</code>. <code>ping -c 2 node-b</code> from node-a: 2 packets transmitted, 2 received, 0% loss, rtt avg 0.237 ms.</p>
+
+<h2>Task 1: Python xmlrpc</h2>
+<p>Output matched the handout: <code>add(2, 3) = 5</code>, <code>add('hello ', 'world') = hello world</code>, <code>divide(1, 0) -&gt; Fault: &lt;class 'ZeroDivisionError'&gt;:division by zero</code>; the server printed one line per call.</p>
+<div class="q"><b>Q1.</b> <code>proxy.add(2, 3)</code> does not run <code>add</code> locally. The proxy <b>marshals</b> the call: it turns the method name and the two arguments into the XML document shown in the output (<code>&lt;methodName&gt;add&lt;/methodName&gt;</code> and two <code>&lt;value&gt;&lt;int&gt;</code> params), and sends it to node-b in an HTTP POST. The server <b>unmarshals</b> the XML back into the Python call <code>add(2, 3)</code>, runs the real function, marshals the result 5 into an XML <code>methodResponse</code>, and sends it back. The proxy unmarshals that response and returns the integer 5, so to the caller it looks like a normal local call. The exception from <code>divide(1, 0)</code> travelled the same way, as an XML <code>Fault</code>.</div>
+
+<h2>Task 2: Own RPC over TCP</h2>
+<p><b>Server skeleton</b> (<code>_dispatch</code>): look up <code>self.funcs[method]</code>; unknown name gives <code>{"error": "no such method: …"}</code>; otherwise call <code>fn(*params)</code> and return <code>{"result": …}</code>, or <code>{"error": …}</code> if the function raised. <b>Client stub</b> (<code>call</code> / <code>_send_once</code>): new TCP connection per call, write one JSON line, read one line, raise <code>RpcError</code> on an error reply, else return the result. Result: all calls correct, <code>withdraw(50) -&gt; RpcError: no such method: withdraw</code>, 10 of 10 deposits succeeded, balance 0 → 1000 (+1000), server ran each id once.</p>
+<div class="q"><b>Q2.</b> Line numbers refer to my <code>rpc_lib.py</code>.<br>
+Client marshalling: line 131 <code>data = json.dumps(req) + "\n"</code> (dict → JSON text; the text is encoded to bytes by the socket file on write). Client unmarshalling: line 158 <code>return json.loads(line)</code>.<br>
+Server unmarshalling: line 70 <code>req = json.loads(line)</code> in <code>_handle</code>. Server marshalling: line 77 <code>f.write(json.dumps(reply) + "\n")</code>.<br>
+Between them, line 94 <code>fn(*req["params"])</code> is where the skeleton turns the unmarshalled request into a real function call.</div>
+
+<h2>Task 3: Timeouts and retries</h2>
+<p>Retry loop: <code>self.retries + 1</code> tries; catch <code>OSError</code>; back-off <code>min(2.0, 0.25·2<sup>attempt</sup>)</code>, slept as <code>uniform(0, backoff)</code> with jitter or exactly <code>backoff</code> without; the request dict, and so the id, is built once before the loop; after the last try <code>RpcTimeout</code>. A lost reply shows up as <code>ConnectionError</code> (server closed without writing) when it is lost quickly, and as <code>TimeoutError</code> when the delay was longer than the 2 s client timeout.</p>
+<table class="avoid">
+<tr><th>Server <code>--delay 3 --drop 0.3</code></th><th>Client said</th><th>Balance change</th><th>Client believes</th><th>Deposits run on server</th></tr>
+<tr><td>Step A, <code>--retries 0</code></td><td>4 succeeded, 6 gave up</td><td>+1000</td><td>+400</td><td>10</td></tr>
+<tr><td>Step B, <code>--retries 3</code></td><td>10 succeeded, 0 gave up</td><td>+1500</td><td>+1000</td><td>15 (e.g. id 4f8fd480 ran 3 times)</td></tr>
+</table>
+<div class="q"><b>Q3.</b> The function runs <i>before</i> the reply is delayed or dropped. In my Step B log, id <code>4f8fd480</code> ran (balance 700 → 800), its reply was dropped, the client timed out and sent the same request again, the server ran it again (800 → 900), and so on. The server cannot tell a retry from a new request, so every retry whose original actually ran adds another 100. Retries therefore give <b>at-least-once</b> semantics (no retries, Step A, gives at-most-once: 6 "gave up" deposits were still applied). A call is <b>idempotent</b> if doing it twice has the same effect as once. <code>put("city", "Astana")</code> is idempotent: the second run writes the same value, so retrying it is harmless. <code>deposit(100)</code> is not idempotent, so at-least-once is wrong for it.</div>
+
+<h2>Task 4: Request IDs</h2>
+<p>In <code>_dispatch</code>, before running: if dedup is on and the id is in <code>self.done</code>, print "duplicate" and return the saved reply (lines 83–86). After running: <code>self.done[req["id"]] = reply</code> (line 101). This check and the insert are both inside <code>self.lock</code>, so two concurrent copies of the same request cannot both run.</p>
+<figure><img src="img/task4.png"><figcaption>Figure 1. Task 4, server <code>--delay 3 --drop 0.3 --dedup</code>, client <code>--retries 3</code>: balance exactly +1000, while the server log shows "duplicate … NOT running again" for retried ids.</figcaption></figure>
+<div class="q"><b>Q4.</b> In my run the client reported 8 succeeded, 2 gave up, yet the balance grew by exactly +1000, so the two "gave up" deposits <b>were applied</b>: the server ran them on the first try and only the replies (including the saved replies sent to the retries) were dropped or late. "Gave up" only means the client <i>does not know</i> the outcome. It is not "failed". The safe reaction is to retry later with the same id, or to ask the server about that id, not to send a new deposit with a new id.</div>
+
+<h2>Task 5: Crash the server (solo screenshot)</h2>
+<figure><img src="img/task5.png"><figcaption>Figure 2. Task 5: server killed with Ctrl+C after balance 800, restarted 2 s later. The client retried and reported 20 succeeded, but the balance grew by only +1300.</figcaption></figure>
+<div class="q"><b>Q5.</b> Balance and the done-table lived only in the server's memory. When I killed it at balance 800, both were lost. The restarted server started from balance 0 with an empty <code>done</code>, so id <code>4dbd98e3</code> (which had already run as the 8th deposit) ran again as "100", and the remaining 12 deposits brought the balance to 1300. The client never saw an error, it just retried until the new server answered, so it believes it added 2000. 700 was lost. To be correct, both the <b>state</b> (balance) and the <b>done-table</b> (which ids already ran, with their replies) must survive the crash, written to durable storage before the reply is sent, and written together so they always match.</div>
+
+<h2>Task 6: Load test</h2>
+<table class="avoid">
+<tr><th rowspan="2">Threads</th><th colspan="2">A: plain (2000 req)</th><th colspan="2">B1: <code>--work 0.01</code> (300 req)</th><th colspan="2">B2: <code>--delay 0.1</code> (600 req)</th></tr>
+<tr><th class="n">calls/s</th><th class="n">p99 ms</th><th class="n">calls/s</th><th class="n">p99 ms</th><th class="n">calls/s</th><th class="n">p99 ms</th></tr>
+<tr><td>1</td><td class="n">476</td><td class="n">3.5</td><td class="n">78</td><td class="n">15.5</td><td class="n">19</td><td class="n">101.8</td></tr>
+<tr><td>4</td><td class="n">1305</td><td class="n">5.0</td><td class="n">95</td><td class="n">44.6</td><td class="n">74</td><td class="n">101.3</td></tr>
+<tr><td>16</td><td class="n">1345</td><td class="n">17.9</td><td class="n">95</td><td class="n">171.0</td><td class="n">302</td><td class="n">100.2</td></tr>
+<tr><td>64</td><td class="n">2027</td><td class="n">40.5</td><td class="n">95</td><td class="n">680.2</td><td class="n">1062</td><td class="n">100.8</td></tr>
+</table>
+<p>Every run applied exactly the requested number of deposits (+0). <b>A:</b> throughput grows until the single Python server process (one accept loop, a new thread and TCP connection per call, the GIL) is saturated; after that extra threads only queue, so p99 grows. <b>B1:</b> the 10 ms of work is done while holding <code>self.lock</code>, so calls are serialised: the ceiling is 1 / 0.01 s = 100 calls/s (I got 95). More threads cannot raise it, they only wait longer for the lock, so p99 grows roughly with the number of threads (64 × 10 ms ≈ 640 ms, measured 680 ms). <b>B2:</b> the 0–100 ms wait happens after the lock is released, so calls wait in parallel: throughput scales almost linearly with threads (19 → 1062) while p99 stays at ~100 ms. The bottleneck is whatever is done inside the lock, not waiting in general.</p>
+
+<h3>Step C: retries under overload (server <code>--work 0.01</code>, 64 threads, 500 requests, timeout 0.5 s)</h3>
+<table class="avoid">
+<tr><th>Run</th><th>Client result</th><th class="n">calls/s</th><th class="n">p99 ms</th><th>Server applied</th></tr>
+<tr><td><code>--retries 0</code></td><td>51 succeeded, 449 gave up</td><td class="n">13</td><td class="n">491.6</td><td>500 (+0)</td></tr>
+<tr><td><code>--retries 3</code> (jitter, 3 runs)</td><td>488 / 483 / 476 succeeded</td><td class="n">46 / 43 / 40</td><td class="n">4460.6</td><td>991 / 1016 / 1025 (+491 / +516 / +525)</td></tr>
+<tr><td><code>--retries 3 --no-jitter</code> (3 runs)</td><td>500 / 493 / 500 succeeded</td><td class="n">50 / 51 / 50</td><td class="n">–</td><td>869 / 831 / 868 (+369 / +331 / +368)</td></tr>
+</table>
+<figure><img src="img/task6c.png"><figcaption>Figure 3. Task 6 Step C with <code>--retries 3</code>: "server applied 991 deposits for 500 requested (+491)".</figcaption></figure>
+<div class="q"><b>Q6.</b> <b>(a)</b> The server can do about 100 deposits/s. With 64 clients each call waits in the lock queue for about 64 × 10 ms ≈ 640 ms, longer than the 0.5 s timeout, so most clients gave up, but their requests were already queued and the server still executed all 500: the work was done, only the answer was thrown away. With 3 retries each timed-out call is sent again with the same id, but there is no dedup, so the server runs it again: almost all calls finally got a reply, but the server applied 991 deposits for 500 requested. Each extra deposit cost a full 10 ms slot inside the lock, which is time real requests had to wait for, so it made the overload worse (p99 went from 0.49 s to 4.5 s), and it corrupted the balance.<br>
+<b>(b)</b> My prediction before running was that jitter would reduce the extra deposits, because it spreads the retries out. It was wrong for this test: without jitter I got fewer extra deposits (+331…+369) than with jitter (+491…+525). Full jitter sleeps <code>uniform(0, backoff)</code>, on average half the back-off, so clients retry sooner and more often, while here the server is overloaded all the time by 64 closed-loop clients and spreading retries does not create capacity. Jitter does not reduce the amount of work. It reduces <i>synchronisation</i>. Amazon's article is about many clients failing at the same moment, for example right after a server restart: without jitter they all wait exactly 0.5 s, 1 s, 2 s and hit the server again at the same instant, so every retry wave is a new spike that fails again (thundering herd). With jitter the same retries are spread evenly in time, so the server sees a smooth load and more of them succeed. My test had no single failure moment, so that advantage did not show up.<br>
+<b>(c)</b> Correctness: request-id deduplication (<code>--dedup</code>, idempotency tokens), ideally persisted as in Task 7, so a retry never applies money twice. Load: limit the retries, for example a retry budget / token bucket or a circuit breaker on the client, plus admission control on the server (reject or shed requests when the queue is longer than the timeout, instead of doing work whose answer nobody will read).</div>
+
+<h2>Task 7 (bonus): survive a crash</h2>
+<p><code>_save</code> writes <code>{"state", "done"}</code> to <code>bank.json.tmp</code>, flushes and <code>fsync</code>s it, then <code>os.replace()</code>s it over <code>bank.json</code> (lines 108–114). <code>__init__</code> loads the file, if it exists, back into <code>self.state</code> and <code>self.done</code> in place (lines 41–48). Result with the same crash test: "recovered 12 finished requests", the retried id <code>4c11832b</code> was answered as a duplicate, and the balance grew by exactly +2000.</p>
+<figure><img src="img/task7.png"><figcaption>Figure 4. Task 7: crash and restart with <code>--persist /code/bank.json</code>; balance exactly +2000.</figcaption></figure>
+<div class="q"><b>Q7.</b> <b>(a)</b> Writing directly into <code>bank.json</code> truncates it first; a crash in the middle leaves a half-written or empty file and the server loses everything or cannot even parse it on start. <code>os.replace()</code> is an atomic rename on the same file system, so the file on disk is always either the complete old snapshot or the complete new one.<br>
+<b>(b)</b> On the server the two cases are covered: a crash after <code>_save</code> but before the reply is answered from <code>done</code> on the retry, and a crash after <code>deposit</code> changed memory but before <code>_save</code> finished loses the change together with the id, so the retry runs it once. Exactly-once still breaks when the <b>client</b> loses the id. Example: the server runs and saves deposit X, the reply is lost, and the client crashes (or gives up with <code>RpcTimeout</code>) and the user presses "deposit" again. The new call gets a new <code>uuid4()</code>, the server sees a new operation, and the money is added twice. A second case: the same happens if the server's done-table is ever cleaned up and a very late retry arrives. Real systems create the idempotency key once per user action, store it durably on the client before the first attempt and reuse it after a client restart, and keep keys on the server for a defined window (Stripe keeps them for at least 24 hours). When the effect leaves the server (another bank, another service), they record the key and the effect in one database transaction or write-ahead log, and pass the same key on downstream. I also <code>fsync</code> before <code>os.replace()</code>: without it, a power loss could leave the rename on disk but not the data.</div>
+
+</body>
+</html>

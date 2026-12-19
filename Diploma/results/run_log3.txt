@@ -1,0 +1,122 @@
+[skip] info
+[sssp_main] sssp dimacs,data/dimacs/USA-road-d.NY.gr 10 1 dijkstra_binary+dijkstra_4ary+dijkstra_8ary+dijkstra_pairing+dijkstra_lazy+dijkstra_radix+dial+spfa_slf
+[sssp_main] sssp dimacs,data/dimacs/USA-road-d.BAY.gr 10 1 dijkstra_binary+dijkstra_4ary+dijkstra_8ary+dijkstra_pairing+dijkstra_lazy+dijkstra_radix+dial+spfa_slf
+[sssp_main] sssp dimacs,data/dimacs/USA-road-d.COL.gr 10 1 dijkstra_binary+dijkstra_4ary+dijkstra_8ary+dijkstra_pairing+dijkstra_lazy+dijkstra_radix+dial+spfa_slf
+[sssp_main] sssp dimacs,data/dimacs/USA-road-d.FLA.gr 10 1 dijkstra_binary+dijkstra_4ary+dijkstra_8ary+dijkstra_pairing+dijkstra_lazy+dijkstra_radix+dial+spfa_slf
+[sssp_main] sssp grid,1000,1000,1000,1 10 1 dijkstra_binary+dijkstra_4ary+dijkstra_8ary+dijkstra_pairing+dijkstra_lazy+dijkstra_radix+dial+spfa_slf
+[sssp_main] sssp gnm,1000000,4000000,1000,1 10 1 dijkstra_binary+dijkstra_4ary+dijkstra_8ary+dijkstra_pairing+dijkstra_lazy+dijkstra_radix+dial+spfa_slf
+[sssp_main] sssp ba,1000000,4,1000,1 10 1 dijkstra_binary+dijkstra_4ary+dijkstra_8ary+dijkstra_pairing+dijkstra_lazy+dijkstra_radix+dial+spfa_slf
+[sssp_main] sssp rgg,1000000,8,1 10 1 dijkstra_binary+dijkstra_4ary+dijkstra_8ary+dijkstra_pairing+dijkstra_lazy+dijkstra_radix+dial+spfa_slf
+[done] sssp_main in 159 s
+[sssp_slow] sssp dimacs,data/dimacs/USA-road-d.NY.gr 3 1 spfa+bellman_ford
+[sssp_slow] sssp dimacs,data/dimacs/USA-road-d.BAY.gr 3 1 spfa+bellman_ford
+[sssp_slow] sssp dimacs,data/dimacs/USA-road-d.COL.gr 3 1 spfa+bellman_ford
+[sssp_slow] sssp dimacs,data/dimacs/USA-road-d.FLA.gr 3 1 spfa+bellman_ford
+[sssp_slow] sssp grid,1000,1000,1000,1 3 1 spfa+bellman_ford
+[sssp_slow] sssp gnm,1000000,4000000,1000,1 3 1 spfa+bellman_ford
+[sssp_slow] sssp ba,1000000,4,1000,1 3 1 spfa+bellman_ford
+[sssp_slow] sssp rgg,1000000,8,1 3 1 spfa+bellman_ford
+[done] sssp_slow in 124 s
+[sssp_scale] sssp gnm,4096,16384,1000,1 5 1 dijkstra_binary+dijkstra_4ary+dijkstra_pairing+dijkstra_lazy+dijkstra_radix+dial+spfa_slf
+[sssp_scale] sssp grid,64,64,1000,1 5 1 dijkstra_binary+dijkstra_4ary+dijkstra_pairing+dijkstra_lazy+dijkstra_radix+dial+spfa_slf
+[sssp_scale] sssp rgg,4096,8,1 5 1 dijkstra_binary+dijkstra_4ary+dijkstra_pairing+dijkstra_lazy+dijkstra_radix+dial+spfa_slf
+[sssp_scale] sssp gnm,16384,65536,1000,1 5 1 dijkstra_binary+dijkstra_4ary+dijkstra_pairing+dijkstra_lazy+dijkstra_radix+dial+spfa_slf
+[sssp_scale] sssp grid,128,128,1000,1 5 1 dijkstra_binary+dijkstra_4ary+dijkstra_pairing+dijkstra_lazy+dijkstra_radix+dial+spfa_slf
+[sssp_scale] sssp rgg,16384,8,1 5 1 dijkstra_binary+dijkstra_4ary+dijkstra_pairing+dijkstra_lazy+dijkstra_radix+dial+spfa_slf
+[sssp_scale] sssp gnm,65536,262144,1000,1 5 1 dijkstra_binary+dijkstra_4ary+dijkstra_pairing+dijkstra_lazy+dijkstra_radix+dial+spfa_slf
+[sssp_scale] sssp grid,256,256,1000,1 5 1 dijkstra_binary+dijkstra_4ary+dijkstra_pairing+dijkstra_lazy+dijkstra_radix+dial+spfa_slf
+[sssp_scale] sssp rgg,65536,8,1 5 1 dijkstra_binary+dijkstra_4ary+dijkstra_pairing+dijkstra_lazy+dijkstra_radix+dial+spfa_slf
+[sssp_scale] sssp gnm,262144,1048576,1000,1 5 1 dijkstra_binary+dijkstra_4ary+dijkstra_pairing+dijkstra_lazy+dijkstra_radix+dial+spfa_slf
+[sssp_scale] sssp grid,512,512,1000,1 5 1 dijkstra_binary+dijkstra_4ary+dijkstra_pairing+dijkstra_lazy+dijkstra_radix+dial+spfa_slf
+[sssp_scale] sssp rgg,262144,8,1 5 1 dijkstra_binary+dijkstra_4ary+dijkstra_pairing+dijkstra_lazy+dijkstra_radix+dial+spfa_slf
+[sssp_scale] sssp gnm,1048576,4194304,1000,1 5 1 dijkstra_binary+dijkstra_4ary+dijkstra_pairing+dijkstra_lazy+dijkstra_radix+dial+spfa_slf
+[sssp_scale] sssp grid,1024,1024,1000,1 5 1 dijkstra_binary+dijkstra_4ary+dijkstra_pairing+dijkstra_lazy+dijkstra_radix+dial+spfa_slf
+[sssp_scale] sssp rgg,1048576,8,1 5 1 dijkstra_binary+dijkstra_4ary+dijkstra_pairing+dijkstra_lazy+dijkstra_radix+dial+spfa_slf
+[sssp_scale] sssp gnm,4194304,16777216,1000,1 5 1 dijkstra_binary+dijkstra_4ary+dijkstra_pairing+dijkstra_lazy+dijkstra_radix+dial+spfa_slf
+[sssp_scale] sssp grid,2048,2048,1000,1 5 1 dijkstra_binary+dijkstra_4ary+dijkstra_pairing+dijkstra_lazy+dijkstra_radix+dial+spfa_slf
+[sssp_scale] sssp rgg,4194304,8,1 5 1 dijkstra_binary+dijkstra_4ary+dijkstra_pairing+dijkstra_lazy+dijkstra_radix+dial+spfa_slf
+[done] sssp_scale in 23699 s
+[sssp_scale_bf] sssp gnm,4096,16384,1000,1 3 1 bellman_ford
+[sssp_scale_bf] sssp grid,64,64,1000,1 3 1 bellman_ford
+[sssp_scale_bf] sssp rgg,4096,8,1 3 1 bellman_ford
+[sssp_scale_bf] sssp gnm,16384,65536,1000,1 3 1 bellman_ford
+[sssp_scale_bf] sssp grid,128,128,1000,1 3 1 bellman_ford
+[sssp_scale_bf] sssp rgg,16384,8,1 3 1 bellman_ford
+[sssp_scale_bf] sssp gnm,65536,262144,1000,1 3 1 bellman_ford
+[sssp_scale_bf] sssp grid,256,256,1000,1 3 1 bellman_ford
+[sssp_scale_bf] sssp rgg,65536,8,1 3 1 bellman_ford
+[sssp_scale_bf] sssp gnm,262144,1048576,1000,1 3 1 bellman_ford
+[sssp_scale_bf] sssp grid,512,512,1000,1 3 1 bellman_ford
+[sssp_scale_bf] sssp rgg,262144,8,1 3 1 bellman_ford
+[done] sssp_scale_bf in 15 s
+[sssp_weights] sssp gnm,1048576,4194304,1,1 5 1 dijkstra_binary+dijkstra_lazy+dijkstra_radix+dial
+[sssp_weights] sssp gnm,1048576,4194304,16,1 5 1 dijkstra_binary+dijkstra_lazy+dijkstra_radix+dial
+[sssp_weights] sssp gnm,1048576,4194304,256,1 5 1 dijkstra_binary+dijkstra_lazy+dijkstra_radix+dial
+[sssp_weights] sssp gnm,1048576,4194304,4096,1 5 1 dijkstra_binary+dijkstra_lazy+dijkstra_radix+dial
+[sssp_weights] sssp gnm,1048576,4194304,65536,1 5 1 dijkstra_binary+dijkstra_lazy+dijkstra_radix+dial
+[sssp_weights] sssp gnm,1048576,4194304,1048576,1 5 1 dijkstra_binary+dijkstra_lazy+dijkstra_radix+dial
+[sssp_weights] sssp grid,1024,1024,1,1 5 1 dijkstra_binary+dijkstra_lazy+dijkstra_radix+dial
+[sssp_weights] sssp grid,1024,1024,16,1 5 1 dijkstra_binary+dijkstra_lazy+dijkstra_radix+dial
+[sssp_weights] sssp grid,1024,1024,256,1 5 1 dijkstra_binary+dijkstra_lazy+dijkstra_radix+dial
+[sssp_weights] sssp grid,1024,1024,4096,1 5 1 dijkstra_binary+dijkstra_lazy+dijkstra_radix+dial
+[sssp_weights] sssp grid,1024,1024,65536,1 5 1 dijkstra_binary+dijkstra_lazy+dijkstra_radix+dial
+[sssp_weights] sssp grid,1024,1024,1048576,1 5 1 dijkstra_binary+dijkstra_lazy+dijkstra_radix+dial
+[done] sssp_weights in 94 s
+[p2p_random] p2p dimacs,data/dimacs/USA-road-d.NY.gr 1000 1 16 random 900
+[p2p_random] p2p dimacs,data/dimacs/USA-road-d.BAY.gr 1000 1 16 random 900
+[p2p_random] p2p dimacs,data/dimacs/USA-road-d.COL.gr 1000 1 16 random 900
+[p2p_random] p2p dimacs,data/dimacs/USA-road-d.FLA.gr 1000 1 16 random 900
+[p2p_random] p2p dimacs,data/dimacs/USA-road-t.NY.gr 1000 1 16 random 900
+[p2p_random] p2p dimacs,data/dimacs/USA-road-t.BAY.gr 1000 1 16 random 900
+[p2p_random] p2p dimacs,data/dimacs/USA-road-t.COL.gr 1000 1 16 random 900
+[p2p_random] p2p dimacs,data/dimacs/USA-road-t.FLA.gr 1000 1 16 random 900
+[p2p_random] p2p grid,512,512,1000,1 1000 1 16 random 900
+[p2p_random] p2p rgg,262144,8,1 1000 1 16 random 900
+[p2p_random] p2p ba,16384,4,1000,1 1000 1 16 random 300
+[p2p_random] p2p gnm,16384,65536,1000,1 1000 1 16 random 300
+[p2p_random] p2p ba,262144,4,1000,1 1000 1 16 random 120
+[p2p_random] p2p gnm,262144,1048576,1000,1 1000 1 16 random 120
+[done] p2p_random in 2704 s
+[p2p_rank] p2p dimacs,data/dimacs/USA-road-d.NY.gr 100 1 16 rank 900
+[p2p_rank] p2p dimacs,data/dimacs/USA-road-d.FLA.gr 100 1 16 rank 900
+[p2p_rank] p2p dimacs,data/dimacs/USA-road-t.FLA.gr 100 1 16 rank 900
+[done] p2p_rank in 313 s
+[alt_landmarks] p2p dimacs,data/dimacs/USA-road-d.NY.gr 200 1 1 random 0.01
+[alt_landmarks] p2p dimacs,data/dimacs/USA-road-d.NY.gr 200 1 2 random 0.01
+[alt_landmarks] p2p dimacs,data/dimacs/USA-road-d.NY.gr 200 1 4 random 0.01
+[alt_landmarks] p2p dimacs,data/dimacs/USA-road-d.NY.gr 200 1 8 random 0.01
+[alt_landmarks] p2p dimacs,data/dimacs/USA-road-d.NY.gr 200 1 16 random 0.01
+[alt_landmarks] p2p dimacs,data/dimacs/USA-road-d.NY.gr 200 1 32 random 0.01
+[alt_landmarks] p2p dimacs,data/dimacs/USA-road-d.NY.gr 200 1 64 random 0.01
+[alt_landmarks] p2p dimacs,data/dimacs/USA-road-d.FLA.gr 200 1 1 random 0.01
+[alt_landmarks] p2p dimacs,data/dimacs/USA-road-d.FLA.gr 200 1 2 random 0.01
+[alt_landmarks] p2p dimacs,data/dimacs/USA-road-d.FLA.gr 200 1 4 random 0.01
+[alt_landmarks] p2p dimacs,data/dimacs/USA-road-d.FLA.gr 200 1 8 random 0.01
+[alt_landmarks] p2p dimacs,data/dimacs/USA-road-d.FLA.gr 200 1 16 random 0.01
+[alt_landmarks] p2p dimacs,data/dimacs/USA-road-d.FLA.gr 200 1 32 random 0.01
+[alt_landmarks] p2p dimacs,data/dimacs/USA-road-d.FLA.gr 200 1 64 random 0.01
+[alt_landmarks] p2p rgg,262144,8,1 200 1 1 random 0.01
+[alt_landmarks] p2p rgg,262144,8,1 200 1 2 random 0.01
+[alt_landmarks] p2p rgg,262144,8,1 200 1 4 random 0.01
+[alt_landmarks] p2p rgg,262144,8,1 200 1 8 random 0.01
+[alt_landmarks] p2p rgg,262144,8,1 200 1 16 random 0.01
+[alt_landmarks] p2p rgg,262144,8,1 200 1 32 random 0.01
+[alt_landmarks] p2p rgg,262144,8,1 200 1 64 random 0.01
+[alt_landmarks] p2p ba,262144,4,1000,1 200 1 1 random 0.01
+[alt_landmarks] p2p ba,262144,4,1000,1 200 1 2 random 0.01
+[alt_landmarks] p2p ba,262144,4,1000,1 200 1 4 random 0.01
+[alt_landmarks] p2p ba,262144,4,1000,1 200 1 8 random 0.01
+[alt_landmarks] p2p ba,262144,4,1000,1 200 1 16 random 0.01
+[alt_landmarks] p2p ba,262144,4,1000,1 200 1 32 random 0.01
+[alt_landmarks] p2p ba,262144,4,1000,1 200 1 64 random 0.01
+[done] alt_landmarks in 1946 s
+[skip] queue
+[dynamic] dyn dimacs,data/dimacs/USA-road-d.NY.gr 3 50 1
+[dynamic] dyn dimacs,data/dimacs/USA-road-d.BAY.gr 3 50 1
+[dynamic] dyn dimacs,data/dimacs/USA-road-d.COL.gr 3 50 1
+[dynamic] dyn dimacs,data/dimacs/USA-road-d.FLA.gr 3 50 1
+[dynamic] dyn grid,1000,1000,1000,1 3 50 1
+[dynamic] dyn gnm,1000000,4000000,1000,1 3 50 1
+[dynamic] dyn ba,1000000,4,1000,1 3 50 1
+[dynamic] dyn rgg,1000000,8,1 3 50 1
+[done] dynamic in 1693 s

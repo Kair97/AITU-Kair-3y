@@ -1,0 +1,13 @@
+XML-RPC server on port 8000
+  add(2, 3) was called
+  add('hello ', 'world') was called
+Traceback (most recent call last):
+  File "/code/xmlrpc_server.py", line 18, in <module>
+    srv.serve_forever()
+  File "/usr/local/lib/python3.12/socketserver.py", line 235, in serve_forever
+    ready = selector.select(poll_interval)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/selectors.py", line 415, in select
+    fd_event_list = self._selector.poll(timeout)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+KeyboardInterrupt

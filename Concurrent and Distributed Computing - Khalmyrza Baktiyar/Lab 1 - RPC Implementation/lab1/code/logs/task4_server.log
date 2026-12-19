@@ -1,0 +1,49 @@
+RPC server on port 5000 | delay<=3.0s drop=0.3 dedup=True persist=None quiet=False
+  ran add(2, 3) id=067aac16 -> 5
+  [chaos] reply for 067aac16 dropped
+  duplicate 067aac16 -> sending saved reply, NOT running again
+  [chaos] reply for 067aac16 dropped
+  duplicate 067aac16 -> sending saved reply, NOT running again
+  ran put('city', 'Astana') id=772090b0 -> True
+  ran get('city',) id=106105a9 -> Astana
+  [chaos] reply for 106105a9 dropped
+  duplicate 106105a9 -> sending saved reply, NOT running again
+  ran withdraw(50,) id=2eb8ffe8 -> no such method: withdraw
+  [chaos] reply for 2eb8ffe8 dropped
+  duplicate 2eb8ffe8 -> sending saved reply, NOT running again
+  [chaos] reply for 2eb8ffe8 dropped
+  duplicate 2eb8ffe8 -> sending saved reply, NOT running again
+  ran get_balance() id=a57f69d7 -> 0
+  [chaos] reply for a57f69d7 dropped
+  duplicate a57f69d7 -> sending saved reply, NOT running again
+  ran deposit(100,) id=2eef710d -> 100
+  ran deposit(100,) id=7f1e0356 -> 200
+  ran deposit(100,) id=340372f1 -> 300
+  ran deposit(100,) id=ce1bb16d -> 400
+  ran deposit(100,) id=74e188a0 -> 500
+  ran deposit(100,) id=a949eccc -> 600
+  duplicate a949eccc -> sending saved reply, NOT running again
+  duplicate a949eccc -> sending saved reply, NOT running again
+  duplicate a949eccc -> sending saved reply, NOT running again
+  [chaos] reply for a949eccc dropped
+  ran deposit(100,) id=c5067a30 -> 700
+  ran deposit(100,) id=c141f9e3 -> 800
+  [chaos] reply for c141f9e3 dropped
+  duplicate c141f9e3 -> sending saved reply, NOT running again
+  ran deposit(100,) id=6e822a6a -> 900
+  duplicate 6e822a6a -> sending saved reply, NOT running again
+  [chaos] reply for 6e822a6a dropped
+  duplicate 6e822a6a -> sending saved reply, NOT running again
+  duplicate 6e822a6a -> sending saved reply, NOT running again
+  ran deposit(100,) id=4b461276 -> 1000
+  ran get_balance() id=331c8b6b -> 1000
+Traceback (most recent call last):
+  File "/code/server.py", line 51, in <module>
+    srv.serve_forever()
+  File "/code/rpc_lib.py", line 62, in serve_forever
+    conn, _ = s.accept()
+              ^^^^^^^^^^
+  File "/usr/local/lib/python3.12/socket.py", line 295, in accept
+    fd, addr = self._accept()
+               ^^^^^^^^^^^^^^
+KeyboardInterrupt

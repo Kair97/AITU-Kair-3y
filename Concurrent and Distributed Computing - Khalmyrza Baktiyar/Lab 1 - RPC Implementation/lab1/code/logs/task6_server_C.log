@@ -1,0 +1,11 @@
+RPC server on port 5000 | delay<=0.0s drop=0.0 dedup=False persist=None quiet=True
+Traceback (most recent call last):
+  File "/code/server.py", line 51, in <module>
+    srv.serve_forever()
+  File "/code/rpc_lib.py", line 62, in serve_forever
+    conn, _ = s.accept()
+              ^^^^^^^^^^
+  File "/usr/local/lib/python3.12/socket.py", line 295, in accept
+    fd, addr = self._accept()
+               ^^^^^^^^^^^^^^
+KeyboardInterrupt

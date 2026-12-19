@@ -1,0 +1,6 @@
+threads=64 requests=500 method=deposit timeout=0.5 retries=3 jitter=True
+time           10.51 s
+throughput        46 successful calls/s
+latency ms  mean 1187.8   p50 1137.7   p99 4460.6   max 5186.0
+calls       488 succeeded, 12 gave up
+server      applied 991 deposits for 500 requested (+491)

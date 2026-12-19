@@ -1,0 +1,72 @@
+threads=1 requests=2000 method=deposit timeout=2.0 retries=0 jitter=True
+time            4.20 s
+throughput       476 successful calls/s
+latency ms  mean 2.1   p50 2.0   p99 3.5   max 4.6
+calls       2000 succeeded, 0 gave up
+server      applied 2000 deposits for 2000 requested (+0)
+threads=4 requests=2000 method=deposit timeout=2.0 retries=0 jitter=True
+time            1.53 s
+throughput      1305 successful calls/s
+latency ms  mean 3.1   p50 3.0   p99 5.0   max 6.3
+calls       2000 succeeded, 0 gave up
+server      applied 2000 deposits for 2000 requested (+0)
+threads=16 requests=2000 method=deposit timeout=2.0 retries=0 jitter=True
+time            1.49 s
+throughput      1345 successful calls/s
+latency ms  mean 11.8   p50 11.8   p99 17.9   max 21.9
+calls       2000 succeeded, 0 gave up
+server      applied 2000 deposits for 2000 requested (+0)
+threads=64 requests=2000 method=deposit timeout=2.0 retries=0 jitter=True
+time            0.99 s
+throughput      2027 successful calls/s
+latency ms  mean 29.5   p50 30.3   p99 40.5   max 46.5
+calls       2000 succeeded, 0 gave up
+server      applied 2000 deposits for 2000 requested (+0)
+threads=1 requests=300 method=deposit timeout=2.0 retries=0 jitter=True
+time            3.83 s
+throughput        78 successful calls/s
+latency ms  mean 12.7   p50 12.6   p99 15.5   max 15.8
+calls       300 succeeded, 0 gave up
+server      applied 300 deposits for 300 requested (+0)
+threads=4 requests=300 method=deposit timeout=2.0 retries=0 jitter=True
+time            3.17 s
+throughput        95 successful calls/s
+latency ms  mean 42.0   p50 42.2   p99 44.6   max 47.8
+calls       300 succeeded, 0 gave up
+server      applied 300 deposits for 300 requested (+0)
+threads=16 requests=300 method=deposit timeout=2.0 retries=0 jitter=True
+time            3.16 s
+throughput        95 successful calls/s
+latency ms  mean 164.0   p50 168.2   p99 171.0   max 171.5
+calls       300 succeeded, 0 gave up
+server      applied 300 deposits for 300 requested (+0)
+threads=64 requests=300 method=deposit timeout=2.0 retries=0 jitter=True
+time            3.16 s
+throughput        95 successful calls/s
+latency ms  mean 595.2   p50 670.9   p99 680.2   max 689.0
+calls       300 succeeded, 0 gave up
+server      applied 300 deposits for 300 requested (+0)
+threads=1 requests=600 method=deposit timeout=2.0 retries=0 jitter=True
+time           32.15 s
+throughput        19 successful calls/s
+latency ms  mean 53.6   p50 53.8   p99 101.8   max 104.3
+calls       600 succeeded, 0 gave up
+server      applied 600 deposits for 600 requested (+0)
+threads=4 requests=600 method=deposit timeout=2.0 retries=0 jitter=True
+time            8.06 s
+throughput        74 successful calls/s
+latency ms  mean 53.6   p50 55.5   p99 101.3   max 103.5
+calls       600 succeeded, 0 gave up
+server      applied 600 deposits for 600 requested (+0)
+threads=16 requests=600 method=deposit timeout=2.0 retries=0 jitter=True
+time            1.99 s
+throughput       302 successful calls/s
+latency ms  mean 52.1   p50 51.1   p99 100.2   max 102.5
+calls       600 succeeded, 0 gave up
+server      applied 600 deposits for 600 requested (+0)
+threads=64 requests=600 method=deposit timeout=2.0 retries=0 jitter=True
+time            0.56 s
+throughput      1062 successful calls/s
+latency ms  mean 52.7   p50 52.8   p99 100.8   max 109.5
+calls       600 succeeded, 0 gave up
+server      applied 600 deposits for 600 requested (+0)

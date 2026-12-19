@@ -1,0 +1,27 @@
+recovered 12 finished requests from /code/bank.json
+RPC server on port 5000 | delay<=1.0s drop=0.0 dedup=True persist=/code/bank.json quiet=False
+  duplicate 4c11832b -> sending saved reply, NOT running again
+  ran deposit(100,) id=49066c29 -> 800
+  ran deposit(100,) id=3865e54f -> 900
+  ran deposit(100,) id=172a916d -> 1000
+  ran deposit(100,) id=18ad6004 -> 1100
+  ran deposit(100,) id=f98176eb -> 1200
+  ran deposit(100,) id=803db273 -> 1300
+  ran deposit(100,) id=1614bc83 -> 1400
+  ran deposit(100,) id=596f56eb -> 1500
+  ran deposit(100,) id=8c4042f4 -> 1600
+  ran deposit(100,) id=9ed2d621 -> 1700
+  ran deposit(100,) id=671b22ef -> 1800
+  ran deposit(100,) id=ce45cc33 -> 1900
+  ran deposit(100,) id=1e724afb -> 2000
+  ran get_balance() id=d18d6197 -> 2000
+Traceback (most recent call last):
+  File "/code/server.py", line 51, in <module>
+    srv.serve_forever()
+  File "/code/rpc_lib.py", line 62, in serve_forever
+    conn, _ = s.accept()
+              ^^^^^^^^^^
+  File "/usr/local/lib/python3.12/socket.py", line 295, in accept
+    fd, addr = self._accept()
+               ^^^^^^^^^^^^^^
+KeyboardInterrupt

@@ -1,0 +1,12 @@
+add(2, 3)        = 5
+put('city', ...) = True
+get('city')      = Astana
+withdraw(50)     -> RpcError: no such method: withdraw
+  deposit try 1 failed: ConnectionError
+  deposit try 2 failed: ConnectionRefusedError
+  deposit try 3 failed: ConnectionRefusedError
+  deposit try 4 failed: ConnectionRefusedError
+
+deposits: 20 succeeded, 0 gave up
+balance went from 0 to 1300: +1300
+client believes it added 2000

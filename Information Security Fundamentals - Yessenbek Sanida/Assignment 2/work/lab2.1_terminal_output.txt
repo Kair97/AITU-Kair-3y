@@ -1,0 +1,177 @@
+##P1S2
+[analyst@labvm:~]$ cp --help | head -4
+Usage: cp [OPTION]... [-T] SOURCE DEST
+  or:  cp [OPTION]... SOURCE... DIRECTORY
+  or:  cp [OPTION]... -t DIRECTORY SOURCE...
+Copy SOURCE to DEST, or multiple SOURCE(s) to DIRECTORY.
+
+[analyst@labvm:~]$ pwd --help | head -3
+pwd: pwd [-LP]
+    Print the name of the current working directory.
+    
+
+##P1S3
+[analyst@labvm:~]$ pwd
+/home/analyst
+
+[analyst@labvm:~]$ ls -l
+total 0
+
+[analyst@labvm:~]$ mkdir cyops_folder1
+
+[analyst@labvm:~]$ mkdir cyops_folder2
+
+[analyst@labvm:~]$ mkdir cyops_folder3
+
+[analyst@labvm:~]$ ls -l
+total 12
+drwxrwxr-x 2 analyst analyst 4096 Dec 18 06:59 cyops_folder1
+drwxrwxr-x 2 analyst analyst 4096 Dec 18 06:59 cyops_folder2
+drwxrwxr-x 2 analyst analyst 4096 Dec 18 06:59 cyops_folder3
+
+[analyst@labvm:~]$ cd /home/analyst/cyops_folder3 && pwd
+/home/analyst/cyops_folder3
+
+[analyst@labvm:~/cyops_folder3]$ cd ~ && pwd
+/home/analyst
+
+[analyst@labvm:~]$ mkdir /home/analyst/cyops_folder3/cyops_folder4
+
+[analyst@labvm:~]$ ls -l /home/analyst/cyops_folder3
+total 4
+drwxrwxr-x 2 analyst analyst 4096 Dec 18 06:59 cyops_folder4
+
+[analyst@labvm:~]$ ls -la /home/analyst/cyops_folder3
+total 12
+drwxrwxr-x 3 analyst analyst 4096 Dec 18 06:59 .
+drwxr-x--- 5 analyst analyst 4096 Dec 18 06:59 ..
+drwxrwxr-x 2 analyst analyst 4096 Dec 18 06:59 cyops_folder4
+
+[analyst@labvm:~/cyops_folder3]$ cd . && pwd
+/home/analyst/cyops_folder3
+
+[analyst@labvm:~/cyops_folder3]$ cd .. && pwd
+/home/analyst
+
+[analyst@labvm:~]$ cd .. && pwd
+/home
+
+[analyst@labvm:/home]$ cd .. && pwd
+/
+
+[analyst@labvm:/]$ cd .. && pwd
+/
+
+##P1S4
+[analyst@labvm:~]$ echo This is a message echoed to the terminal by echo.
+This is a message echoed to the terminal by echo.
+
+[analyst@labvm:~]$ echo This is a message echoed to the terminal by echo. > some_text_file.txt
+
+[analyst@labvm:~]$ ls -l some_text_file.txt
+-rw-rw-r-- 1 analyst analyst 50 Dec 18 06:59 some_text_file.txt
+
+[analyst@labvm:~]$ cat some_text_file.txt
+This is a message echoed to the terminal by echo.
+
+[analyst@labvm:~]$ echo This is a DIFFERENT message, once again echoed to the terminal by echo. > some_text_file.txt
+
+[analyst@labvm:~]$ cat some_text_file.txt
+This is a DIFFERENT message, once again echoed to the terminal by echo.
+
+##P1S5
+[analyst@labvm:~]$ echo This is another line of text. It will be APPENDED to the output file. >> some_text_file.txt
+
+[analyst@labvm:~]$ cat some_text_file.txt
+This is a DIFFERENT message, once again echoed to the terminal by echo.
+This is another line of text. It will be APPENDED to the output file.
+
+##P1S6
+[analyst@labvm:~]$ ls -l
+total 16
+drwxrwxr-x 2 analyst analyst 4096 Dec 18 06:59 cyops_folder1
+drwxrwxr-x 2 analyst analyst 4096 Dec 18 06:59 cyops_folder2
+drwxrwxr-x 3 analyst analyst 4096 Dec 18 06:59 cyops_folder3
+-rw-rw-r-- 1 analyst analyst  142 Dec 18 06:59 some_text_file.txt
+
+[analyst@labvm:~]$ ls -la
+total 36
+drwxr-x--- 5 analyst analyst 4096 Dec 18 06:59 .
+drwxr-xr-x 1 root    root    4096 Dec 18 06:59 ..
+-rw-r--r-- 1 analyst analyst  220 Jan  6  2022 .bash_logout
+-rw-r--r-- 1 analyst analyst 3771 Jan  6  2022 .bashrc
+-rw-r--r-- 1 analyst analyst  807 Jan  6  2022 .profile
+drwxrwxr-x 2 analyst analyst 4096 Dec 18 06:59 cyops_folder1
+drwxrwxr-x 2 analyst analyst 4096 Dec 18 06:59 cyops_folder2
+drwxrwxr-x 3 analyst analyst 4096 Dec 18 06:59 cyops_folder3
+-rw-rw-r-- 1 analyst analyst  142 Dec 18 06:59 some_text_file.txt
+
+##P2S1
+[analyst@labvm:~]$ cp some_text_file.txt cyops_folder2/
+
+[analyst@labvm:~]$ ls cyops_folder2/
+some_text_file.txt
+
+[analyst@labvm:~]$ ls -l
+total 16
+drwxrwxr-x 2 analyst analyst 4096 Dec 18 06:59 cyops_folder1
+drwxrwxr-x 2 analyst analyst 4096 Dec 18 06:59 cyops_folder2
+drwxrwxr-x 3 analyst analyst 4096 Dec 18 06:59 cyops_folder3
+-rw-rw-r-- 1 analyst analyst  142 Dec 18 06:59 some_text_file.txt
+
+##P2S2
+[analyst@labvm:~]$ rm some_text_file.txt
+
+[analyst@labvm:~]$ ls -l
+total 12
+drwxrwxr-x 2 analyst analyst 4096 Dec 18 06:59 cyops_folder1
+drwxrwxr-x 2 analyst analyst 4096 Dec 18 06:59 cyops_folder2
+drwxrwxr-x 3 analyst analyst 4096 Dec 18 06:59 cyops_folder3
+
+[analyst@labvm:~]$ rm -r cyops_folder1
+
+[analyst@labvm:~]$ ls -l
+total 8
+drwxrwxr-x 2 analyst analyst 4096 Dec 18 06:59 cyops_folder2
+drwxrwxr-x 3 analyst analyst 4096 Dec 18 06:59 cyops_folder3
+
+##P2S3
+[analyst@labvm:~]$ mv cyops_folder2/some_text_file.txt .
+
+[analyst@labvm:~]$ ls -l cyops_folder2/
+total 0
+
+[analyst@labvm:~]$ ls -l /home/analyst/
+total 12
+drwxrwxr-x 2 analyst analyst 4096 Dec 18 06:59 cyops_folder2
+drwxrwxr-x 3 analyst analyst 4096 Dec 18 06:59 cyops_folder3
+-rw-rw-r-- 1 analyst analyst  142 Dec 18 06:59 some_text_file.txt
+
+##PERM
+[root@labvm:/home]# ls -ld /home/joe
+drwxr-x--- 2 joe joe 4096 Dec 18 06:59 /home/joe
+
+[root@labvm:/home]# chmod 755 /home/joe
+
+[root@labvm:/home]# ls -ld /home/joe
+drwxr-xr-x 2 joe joe 4096 Dec 18 06:59 /home/joe
+
+[analyst@labvm:~]$ ls -la /home/joe | head -3
+total 20
+drwxr-xr-x 2 joe  joe  4096 Dec 18 06:59 .
+drwxr-xr-x 1 root root 4096 Dec 18 06:59 ..
+
+[root@labvm:/home]# chmod 700 /home/joe
+
+[root@labvm:/home]# stat -c '%a %A %U:%G %n' /home/joe
+700 drwx------ joe:joe /home/joe
+
+[analyst@labvm:~]$ ls /home/joe
+ls: cannot open directory '/home/joe': Permission denied
+
+[root@labvm:/home]# touch /home/joe/examplefile && chown joe:joe /home/joe/examplefile && chmod 764 /home/joe/examplefile && ls -l /home/joe/examplefile
+-rwxrw-r-- 1 joe joe 0 Dec 18 06:59 /home/joe/examplefile
+
+[root@labvm:/home]# chmod 750 /home/joe && ls -ld /home/joe
+drwxr-x--- 2 joe joe 4096 Dec 18 06:59 /home/joe
+

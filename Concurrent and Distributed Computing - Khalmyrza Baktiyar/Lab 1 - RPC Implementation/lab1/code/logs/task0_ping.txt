@@ -1,0 +1,7 @@
+PING node-b (172.18.0.2) 56(84) bytes of data.
+64 bytes from lab1-node-b-1.lab1_default (172.18.0.2): icmp_seq=1 ttl=64 time=0.272 ms
+64 bytes from lab1-node-b-1.lab1_default (172.18.0.2): icmp_seq=2 ttl=64 time=0.203 ms
+
+--- node-b ping statistics ---
+2 packets transmitted, 2 received, 0% packet loss, time 1003ms
+rtt min/avg/max/mdev = 0.203/0.237/0.272/0.034 ms

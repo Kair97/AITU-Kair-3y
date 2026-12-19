@@ -1,0 +1,11 @@
+services:
+  node-a:
+    image: ${LAB_IMAGE:-ghcr.io/bakha611/cdc-lab1:v2}
+    hostname: node-a
+    cap_add: [NET_ADMIN]
+    volumes: [./code:/code]
+  node-b:
+    image: ${LAB_IMAGE:-ghcr.io/bakha611/cdc-lab1:v2}
+    hostname: node-b
+    cap_add: [NET_ADMIN]
+    volumes: [./code:/code]

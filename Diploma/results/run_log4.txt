@@ -1,0 +1,11 @@
+[p2p_random_b] p2p dimacs,data/dimacs/USA-road-d.NY.gr 1000 1 16 random 900
+[p2p_random_b] p2p dimacs,data/dimacs/USA-road-d.BAY.gr 1000 1 16 random 900
+[p2p_random_b] p2p dimacs,data/dimacs/USA-road-d.COL.gr 1000 1 16 random 900
+[p2p_random_b] p2p dimacs,data/dimacs/USA-road-d.FLA.gr 1000 1 16 random 900
+[p2p_random_b] p2p dimacs,data/dimacs/USA-road-t.NY.gr 1000 1 16 random 900
+[p2p_random_b] p2p dimacs,data/dimacs/USA-road-t.BAY.gr 1000 1 16 random 900
+[p2p_random_b] p2p dimacs,data/dimacs/USA-road-t.COL.gr 1000 1 16 random 900
+[p2p_random_b] p2p dimacs,data/dimacs/USA-road-t.FLA.gr 1000 1 16 random 900
+[p2p_random_b] p2p grid,512,512,1000,1 1000 1 16 random 900
+[p2p_random_b] p2p rgg,262144,8,1 1000 1 16 random 900
+[done] p2p_random_b in 1435 s

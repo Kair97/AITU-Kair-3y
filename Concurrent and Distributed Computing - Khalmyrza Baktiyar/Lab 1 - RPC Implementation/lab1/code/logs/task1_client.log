@@ -1,0 +1,18 @@
+add(2, 3)              = 5
+add('hello ', 'world') = hello world
+divide(1, 0)           -> Fault: <class 'ZeroDivisionError'>:division by zero
+
+The request for add(2, 3) on the wire:
+<?xml version='1.0'?>
+<methodCall>
+<methodName>add</methodName>
+<params>
+<param>
+<value><int>2</int></value>
+</param>
+<param>
+<value><int>3</int></value>
+</param>
+</params>
+</methodCall>
+

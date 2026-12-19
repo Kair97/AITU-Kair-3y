@@ -1,0 +1,27 @@
+RPC server on port 5000 | delay<=0.0s drop=0.0 dedup=False persist=None quiet=False
+  ran add(2, 3) id=fcbc0e69 -> 5
+  ran put('city', 'Astana') id=9ebe7145 -> True
+  ran get('city',) id=52391b97 -> Astana
+  ran withdraw(50,) id=b0346869 -> no such method: withdraw
+  ran get_balance() id=aa4d9ba9 -> 0
+  ran deposit(100,) id=f80bb287 -> 100
+  ran deposit(100,) id=3e4b1754 -> 200
+  ran deposit(100,) id=69b912ac -> 300
+  ran deposit(100,) id=c3729acf -> 400
+  ran deposit(100,) id=6b071e1d -> 500
+  ran deposit(100,) id=009ccaf0 -> 600
+  ran deposit(100,) id=ff58db64 -> 700
+  ran deposit(100,) id=4d2a4e64 -> 800
+  ran deposit(100,) id=cb637476 -> 900
+  ran deposit(100,) id=5f79aebb -> 1000
+  ran get_balance() id=f4907e30 -> 1000
+Traceback (most recent call last):
+  File "/code/server.py", line 51, in <module>
+    srv.serve_forever()
+  File "/code/rpc_lib.py", line 62, in serve_forever
+    conn, _ = s.accept()
+              ^^^^^^^^^^
+  File "/usr/local/lib/python3.12/socket.py", line 295, in accept
+    fd, addr = self._accept()
+               ^^^^^^^^^^^^^^
+KeyboardInterrupt

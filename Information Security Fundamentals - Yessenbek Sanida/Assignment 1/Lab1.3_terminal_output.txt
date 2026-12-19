@@ -1,0 +1,81 @@
+
+root@labvm:/home# groupadd HR
+
+root@labvm:/home# grep HR /etc/group
+HR:x:1000:
+
+root@labvm:/home# adduser jenny  (password jenPass, Full Name Jenny)
+Adding user `jenny' ...
+Adding new group `jenny' (1001) ...
+Adding new user `jenny' (1000) with group `jenny' ...
+Creating home directory `/home/jenny' ...
+Copying files from `/etc/skel' ...
+passwd: password updated successfully
+
+root@labvm:/home# usermod -aG HR jenny
+
+root@labvm:/home# adduser joe  (password joePass, Full Name Joe)
+Adding user `joe' ...
+Adding new group `joe' (1002) ...
+Adding new user `joe' (1001) with group `joe' ...
+Creating home directory `/home/joe' ...
+Copying files from `/etc/skel' ...
+passwd: password updated successfully
+
+root@labvm:/home# usermod -aG HR joe
+
+root@labvm:/home# grep HR /etc/group
+HR:x:1000:jenny,joe
+
+root@labvm:/home# tail -2 /etc/passwd
+jenny:x:1000:1001:Jenny,,,:/home/jenny:/bin/bash
+joe:x:1001:1002:Joe,,,:/home/joe:/bin/bash
+
+root@labvm:/home# tail -2 /etc/shadow
+jenny:$y$j9T$7kF482g22itMuImEpu0u1.$5iHWEGLS8o09DMPTILnzhy0F7ePDXpzK4t7ir4Lxnp5:20800:0:99999:7:::
+joe:$y$j9T$HQ3.V2zwGuoY2n86.wg8k/$Ea408./s8Zi846SmX4RAuH0k1O2K4PlDxQFGBEd2ZR1:20800:0:99999:7:::
+
+root@labvm:/home# id jenny; id joe
+uid=1000(jenny) gid=1001(jenny) groups=1001(jenny),1000(HR)
+uid=1001(joe) gid=1002(joe) groups=1002(joe),1000(HR)
+
+root@labvm:/home# ls -l /home
+total 8
+drwxr-xr-x 2 jenny jenny 4096 Dec 13 17:39 jenny
+drwxr-xr-x 2 joe   joe   4096 Dec 13 17:39 joe
+
+----- switched to jenny -----
+jenny@labvm:~$ pwd
+/home/jenny
+jenny@labvm:/home$ cd joe
+/home/joe
+jenny@labvm:/home/joe$ touch new.txt
+touch: cannot touch 'new.txt': Permission denied
+
+----- back to root -----
+
+root@labvm:/home# chmod o-x joe
+
+root@labvm:/home# ls -l /home
+total 8
+drwxr-xr-x 2 jenny jenny 4096 Dec 13 17:39 jenny
+drwxr-xr-- 2 joe   joe   4096 Dec 13 17:39 joe
+
+----- switched to jenny -----
+jenny@labvm:/home$ cd joe
+-bash: line 1: cd: joe: Permission denied
+
+----- absolute (octal) mode -----
+
+root@labvm:/home# chmod 764 joe
+
+root@labvm:/home# ls -ld joe
+drwxrw-r-- 2 joe joe 4096 Dec 13 17:39 joe
+
+root@labvm:/home# stat -c '%a %A %U:%G %n' joe
+764 drwxrw-r-- joe:joe joe
+
+root@labvm:/home# chmod 750 joe   (owner rwx, group r-x, others none)
+
+root@labvm:/home# ls -ld joe
+drwxr-x--- 2 joe joe 4096 Dec 13 17:39 joe
